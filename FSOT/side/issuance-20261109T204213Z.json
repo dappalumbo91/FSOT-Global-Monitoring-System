@@ -1,0 +1,122 @@
+{
+  "issued_at": "2026-11-09T20:42:13Z",
+  "pin_sha256": "AEB2ADAD6E80F487772C5DF90A2E3DDA71624AB831A6A83B94AB471AC9AAC170",
+  "engine": "C:\\Users\\damia\\Desktop\\FSOT-2.1-Lean\\vendor\\fsot_earth_fluid_forecast.py",
+  "confirmed_held_out": 0,
+  "counts_when": "scored only against a measurement whose time is after issued_at",
+  "quake_catalog": null,
+  "weather": [],
+  "solar": [],
+  "earthquakes": [],
+  "volcanic": [
+    {
+      "id": "FCAST-VOLC-20261109T2042-01",
+      "kind": "volcanic",
+      "issued_at": "2026-11-09T20:42:13+00:00",
+      "valid_from": "2026-11-09T20:42:13+00:00",
+      "valid_to": "2026-11-23T20:42:13+00:00",
+      "location": {
+        "name": "22 km W of Volcano, Hawaii",
+        "lat": 19.3962,
+        "lon": -155.3384,
+        "radius_km": 39.1
+      },
+      "predicted": {
+        "class": "volcanic_or_explosion_in_window",
+        "mag_min": 4.0,
+        "min_count": 1,
+        "expect_event": true,
+        "valve_state": "loading_suction",
+        "fsot_pressure": 0.0441,
+        "cycle_radius_km": 977.8,
+        "neighbor_kinds": [
+          "earthquake",
+          "weather",
+          "solar",
+          "tide",
+          "hydrology"
+        ],
+        "cycle_note": "Volcanic arc is one tank with the trench. Cell kill_if stays 39 km; cycle POOF is R\u2295\u00b7POOF (~978 km) plus Kp.",
+        "fold_score_d": 0.9997,
+        "fold_valve_d": 25.0,
+        "orifice_score_km": 39.1,
+        "orifice_valve_km": 977.8,
+        "potentials": [
+          {
+            "id": "cell_poof",
+            "fold_d": 1.0,
+            "weight": 0.082538,
+            "means": "POOF in the scored region (the public kill object)."
+          },
+          {
+            "id": "transferred_poof",
+            "fold_d": 25.0,
+            "weight": 0.428191,
+            "tanks": [
+              {
+                "kind": "solar",
+                "kappa": 0.0749466,
+                "weight": 0.225256
+              },
+              {
+                "kind": "earthquake",
+                "kappa": 0.05256568,
+                "weight": 0.157989
+              },
+              {
+                "kind": "tide",
+                "kappa": 0.05146631,
+                "weight": 0.154685
+              },
+              {
+                "kind": "weather",
+                "kappa": 0.05045501,
+                "weight": 0.151645
+              },
+              {
+                "kind": "hydrology",
+                "kappa": 0.04951434,
+                "weight": 0.148818
+              }
+            ],
+            "means": "Same load, other tank. Isolated 39 km scoring misses this branch."
+          },
+          {
+            "id": "quiet_hold",
+            "fold_d": 1.0,
+            "weight": 0.489271,
+            "means": "SUCTION holds. Honest miss if the cell stays quiet and no cycle POOF."
+          }
+        ],
+        "triangulation_note": "Score object is fold d=1.00 (39.1 km). Coupled tanks talk at d=25 (977.8 km). If those differ, the load can dump next door. kill_if stays the score object."
+      },
+      "kill_if": "No USGS volcanic/explosion or M\u22654 within 39 km of 22 km W of Volcano, Hawaii by 2026-11-23",
+      "score_query": {
+        "lat": 19.396216072712104,
+        "lon": -155.33838992437336,
+        "radius_km": 39.11340764370184,
+        "mag_min": 4.0,
+        "start": "2026-11-09",
+        "end": "2026-11-23",
+        "volcanic": true
+      },
+      "catalog": {
+        "source": "USGS 2.5_week plus day-feed ids absent from that file",
+        "week_events": 321,
+        "day_events": 52,
+        "day_ids_added": 0,
+        "used": 321,
+        "week_file": "usgs-2.5-week.geojson",
+        "week_age_s": 0,
+        "week_fetched": true,
+        "week_error": null
+      }
+    }
+  ],
+  "horizon": {
+    "weather_hours": 24,
+    "earthquake_days": 7,
+    "kernel_km": 39.11340764370184,
+    "solar_hours": 72
+  }
+}

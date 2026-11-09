@@ -3,6 +3,7 @@
 
 mod camera;
 mod feeds;
+mod fsot_board;
 mod geo;
 mod labels;
 mod layers;
@@ -570,13 +571,15 @@ impl App {
                 if let Some(image) = image {
                     let feeds_ready = self.local.live_done || self.started.elapsed().as_secs() > 240;
                     if feeds_ready && (frame_has_detail(&image) || self.presented > 40) {
-                        let desk = feeds::desk_text(
+                        let mut desk = feeds::desk_text(
                             &self.local.quakes,
                             &self.local.bulletin,
                             self.panel.spot.is_some(),
                             &self.place_ensemble(),
                             &self.place_air(),
                         );
+                        desk.push_str("\n\n");
+                        desk.push_str(&fsot_desk_text());
                         let _ = std::fs::write(renderer::project_path("shots/desk.txt"), desk);
                         match image.save(&self.shot_path) {
                             Ok(()) => println!("saved {}", self.shot_path.display()),
@@ -1000,7 +1003,7 @@ fn search_bar(
         if button.clicked() {
             *desk_open = !*desk_open;
         }
-        button.on_hover_text("Measured fields. FSOT is not scoring.");
+        button.on_hover_text("Measured fields, plus the open FSOT class calls.");
         let editor = ui.add(
             egui::TextEdit::singleline(&mut panel.query)
                 .hint_text("City, town, or postal code")
@@ -1159,6 +1162,10 @@ fn monitor_column(
         if let Some(next) = watch_block(ui, feeds, ink, muted) {
             command = Some(next);
         }
+        section(ui, "FSOT");
+        if let Some(next) = fsot_block(ui, ink, muted) {
+            command = Some(next);
+        }
         section(ui, "LAYERS");
         ui.label(egui::RichText::new("NASA Blue Marble").size(11.0).color(muted));
         check(ui, &mut layers.labels, "Labels", "continents, oceans, seas");
@@ -1204,6 +1211,42 @@ fn monitor_column(
         ui.add_space(8.0);
         ui.label(egui::RichText::new("Places: Open-Meteo geocoding, GeoNames. Imagery: NASA Blue Marble, public domain. City lights: NASA Earth at night. Cities: Natural Earth names. Faults: Bird 2002. Volcanoes: Smithsonian GVP, USGS alerts, Smithsonian/USGS weekly report. Quakes: USGS. Solar wind, Kp, X-ray flares, plasma, protons, electrons, magnetometer, alerts, F10.7, solar regions, sunspots, Dst, and NOAA scales: NOAA SWPC. CMEs: NASA DONKI, SIDC CACTus. ONI, AO, and NAO: CPC. MJO: BOM RMM. Sea ice: NSIDC. CO2: NOAA GML Mauna Loa. Active fire detections: NASA FIRMS. Storms: NHC, JTWC. Tsunami bulletins: NWS. Volcanic ash advisories: NWS relay of VAAC texts. Sea level: UNESCO IOC. Weather, sea, the place ensemble, and place air quality: Open-Meteo.").size(10.0).color(egui::Color32::from_rgb(110, 122, 136)));
     });
+    command
+}
+
+fn fsot_block(ui: &mut egui::Ui, ink: egui::Color32, muted: egui::Color32) -> Option<PanelCmd> {
+    let board = fsot_board::current();
+    let mut command = None;
+    ui.label(egui::RichText::new(&board.headline).size(12.0).color(ink));
+    ui.label(
+        egui::RichText::new("Class calls written before the window. Agency warnings stay in WATCH.")
+            .size(11.0)
+            .color(muted),
+    );
+    for place in board.places.iter().take(8) {
+        if ui
+            .add(egui::Button::new(&place.title).wrap_mode(egui::TextWrapMode::Wrap))
+            .clicked()
+        {
+            command = Some(PanelCmd::Choose(Spot {
+                name: place.title.clone(),
+                lat: place.lat,
+                lon: place.lon,
+            }));
+        }
+        ui.label(egui::RichText::new(&place.detail).size(11.0).color(muted));
+        ui.add_space(3.0);
+    }
+    if board.places.len() > 8 {
+        ui.label(
+            egui::RichText::new(format!(
+                "{} more located calls are on the FSOT desk.",
+                board.places.len() - 8
+            ))
+            .size(11.0)
+            .color(muted),
+        );
+    }
     command
 }
 
@@ -1307,6 +1350,13 @@ fn hud(
     command
 }
 
+fn fsot_desk_text() -> String {
+    let board = fsot_board::current();
+    let mut lines = vec!["FSOT CALLS".to_string(), board.headline];
+    lines.extend(board.lines);
+    lines.join("\n")
+}
+
 fn desk_frame(style: &egui::Style) -> egui::Frame {
     egui::Frame::window(style).fill(egui::Color32::from_rgba_unmultiplied(8, 14, 24, 238))
 }
@@ -1322,6 +1372,20 @@ fn science_desk(
     ui.label(egui::RichText::new(feeds::desk_banner()).size(13.0).strong().color(ink));
     ui.add_space(4.0);
     egui::ScrollArea::vertical().max_height(460.0).show(ui, |ui| {
+        ui.label(
+            egui::RichText::new("FSOT CALLS")
+                .size(11.0)
+                .strong()
+                .color(egui::Color32::from_rgb(132, 186, 214)),
+        );
+        let board = fsot_board::current();
+        ui.label(egui::RichText::new(&board.headline).size(12.0).color(ink));
+        ui.add_space(2.0);
+        for line in &board.lines {
+            ui.label(egui::RichText::new(line).size(12.0).color(ink));
+            ui.add_space(2.0);
+        }
+        ui.add_space(6.0);
         for section in feeds::desk_sections(&feeds.quakes, &feeds.bulletin, place_selected, ensemble, air) {
             ui.label(egui::RichText::new(section.title).size(11.0).strong().color(egui::Color32::from_rgb(132, 186, 214)));
             for line in section.lines {

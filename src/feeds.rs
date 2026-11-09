@@ -1402,7 +1402,7 @@ pub struct DeskSection {
 }
 
 pub fn desk_banner() -> &'static str {
-    "FSOT data desk. FSOT is not scoring. These are measured fields from the agencies."
+    "FSOT data desk. Measured fields are from the agencies. Open FSOT class calls are listed under FSOT CALLS."
 }
 
 pub fn desk_text(
@@ -1437,14 +1437,14 @@ pub fn desk_sections(
         DeskSection { title: "OCEAN AND WEATHER", lines: ocean_desk(bulletin) },
         DeskSection {
             title: "RECORD",
-            lines: vec!["The hourly record stores these measured fields with the UTC hour. FSOT is not scoring.".into()],
+            lines: vec!["The hourly record stores these measured fields with the UTC hour. FSOT scores its class calls separately.".into()],
         },
     ]
 }
 
 fn held_lines(notes: &[series::HeldNote]) -> Vec<String> {
     let mut lines = vec![
-        "These rows are the measured series, calm hours included. Call pull_series with the name. FSOT is not scoring.".into(),
+        "These rows are the measured series, calm hours included. Call pull_series with the name. FSOT scores its class calls separately.".into(),
     ];
     if notes.is_empty() {
         lines.push("Series have not been pulled yet.".into());
@@ -1872,7 +1872,7 @@ fn joint_lines(
     now_unix: f64,
 ) -> Vec<String> {
     let mut lines = vec![
-        "Joint record: one Earth frame and one UTC clock. Distances are great-circle kilometers. A short distance is a shared neighborhood, not a cause. FSOT is not scoring this record yet.".into(),
+        "Joint record: one Earth frame and one UTC clock. Distances are great-circle kilometers. A short distance is a shared neighborhood, not a cause. FSOT class calls are scored apart from this record.".into(),
     ];
     let Some(quake) = quakes.iter().max_by(|a, b| a.mag.total_cmp(&b.mag)) else {
         lines.push("Joint record has no quake to measure distances from.".into());
@@ -5460,7 +5460,7 @@ fn check_joint_geometry(lines: &mut Vec<String>) {
         && joined.contains(&forecast_km)
         && joined.contains("Within 700 km of the largest quake: elevated volcanoes 1, wind samples 1, sea samples 0.")
         && joined.contains("is after")
-        && joined.contains("FSOT is not scoring this record yet")
+        && joined.contains("FSOT class calls are scored apart from this record")
         && !joined.contains("FSOT predicts");
     if ok {
         lines.push(format!("PASS joint geometry quotes {volcano_km} to the elevated volcano and keeps the forecast points separate"));
@@ -5715,7 +5715,7 @@ mod tests {
         assert!(joined.contains("is after the latest Kp row"));
         assert!(joined.contains("is at or after UTC"));
         assert!(joined.contains("not a cause"));
-        assert!(joined.contains("FSOT is not scoring this record yet"));
+        assert!(joined.contains("FSOT class calls are scored apart from this record"));
         assert!(joined.contains("This counts the loaded record. It does not forecast the next event."));
         assert!(!joined.contains("FSOT predicts"));
     }
@@ -6048,7 +6048,7 @@ mod tests {
         assert!(!url.contains("forecast_hours"), "{url}");
 
         let desk = desk_text(&[], &Bulletin::default(), false, &None, &None);
-        assert!(desk.contains("FSOT is not scoring."));
+        assert!(desk.contains("Open FSOT class calls are listed under FSOT CALLS."));
         assert!(desk.contains("Choose a place to load the ensemble spread for that point."));
         assert!(desk.contains("does not forecast the next event"));
         assert!(desk.contains("0 earthquakes are in the loaded USGS record."));

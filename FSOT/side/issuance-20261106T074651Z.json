@@ -1,0 +1,140 @@
+{
+  "issued_at": "2026-11-06T07:46:51Z",
+  "pin_sha256": "AEB2ADAD6E80F487772C5DF90A2E3DDA71624AB831A6A83B94AB471AC9AAC170",
+  "engine": "C:\\Users\\damia\\Desktop\\FSOT-2.1-Lean\\vendor\\fsot_earth_fluid_forecast.py",
+  "confirmed_held_out": 0,
+  "counts_when": "scored only against a measurement whose time is after issued_at",
+  "quake_catalog": {
+    "source": "USGS 2.5_week plus day-feed ids absent from that file",
+    "week_events": 342,
+    "day_events": 34,
+    "day_ids_added": 0,
+    "used": 342,
+    "week_file": "usgs-2.5-week.geojson",
+    "week_age_s": 0,
+    "week_fetched": true,
+    "week_error": null
+  },
+  "weather": [],
+  "solar": [],
+  "earthquakes": [
+    {
+      "id": "FCAST-EQ-20261106T0746-08",
+      "kind": "earthquake",
+      "issued_at": "2026-11-06T07:46:51+00:00",
+      "valid_from": "2026-11-06T07:46:51+00:00",
+      "valid_to": "2026-11-13T07:46:51+00:00",
+      "location": {
+        "name": "Mid-Indian Ridge",
+        "lat": -23.8952,
+        "lon": 69.5174,
+        "radius_km": 39.1
+      },
+      "predicted": {
+        "class": "M_ge_threshold_in_window",
+        "mag_min": 5.0,
+        "min_count": 0,
+        "expect_event": false,
+        "valve_state": "released",
+        "fsot_pressure": 5.5619,
+        "n_recent": 2,
+        "max_mag_recent": 5.0,
+        "refine_note": "Loading (no recent M\u22655.5) expects M\u22654.5. Post-POOF / released / steady: quiet hold; kill only if another M\u22655. A recent M\u22655.5 is the POOF, not a new loading promise.",
+        "S_seismology": 0.588125,
+        "poof": 0.1534822148944508,
+        "suction": 0.14703398542810284,
+        "omori_p": 1.0,
+        "omori_c_days": 0.6180339887498948,
+        "timing_note": "after POOF, relative aftershock rate ~ 1/(t+1/\u03c6)^1",
+        "cycle_radius_km": 977.8,
+        "neighbor_kinds": [
+          "volcanic",
+          "weather",
+          "solar",
+          "tide",
+          "hydrology"
+        ],
+        "cycle_note": "Cell is R\u2295\u00b7POOF/25. If the cell is quiet, look for POOF in the planetary cycle (R\u2295\u00b7POOF) \u2014 arc/trench/solar tanks. Does not rewrite kill_if.",
+        "fold_score_d": 0.9997,
+        "fold_valve_d": 25.0,
+        "orifice_score_km": 39.1,
+        "orifice_valve_km": 977.8,
+        "potentials": [
+          {
+            "id": "quiet_hold",
+            "fold_d": 1.0,
+            "weight": 0.489271,
+            "means": "Valve already released or steady. Quiet hold; kill only if an unexpected POOF."
+          },
+          {
+            "id": "unexpected_poof",
+            "fold_d": 1.0,
+            "weight": 0.083151,
+            "means": "Cell POOF after released/steady. That is the public kill."
+          },
+          {
+            "id": "transferred_poof",
+            "fold_d": 25.0,
+            "weight": 0.427578,
+            "tanks": [
+              {
+                "kind": "solar",
+                "kappa": 0.07357155,
+                "weight": 0.215502
+              },
+              {
+                "kind": "tide",
+                "kappa": 0.05433897,
+                "weight": 0.159167
+              },
+              {
+                "kind": "weather",
+                "kappa": 0.05319815,
+                "weight": 0.155825
+              },
+              {
+                "kind": "volcanic",
+                "kappa": 0.05256568,
+                "weight": 0.153973
+              },
+              {
+                "kind": "hydrology",
+                "kappa": 0.05213974,
+                "weight": 0.152725
+              }
+            ],
+            "means": "Coupled tank can still dump. Not this cell's expect_event."
+          }
+        ],
+        "triangulation_note": "Score object is fold d=1.00 (39.1 km). Coupled tanks talk at d=25 (977.8 km). If those differ, the load can dump next door. kill_if stays the score object."
+      },
+      "kill_if": "An USGS M\u22655.0 inside 39 km of (-23.895,69.517) between 2026-11-06 and 2026-11-13",
+      "score_query": {
+        "lat": -23.89516926564516,
+        "lon": 69.51737184181596,
+        "radius_km": 39.11340764370184,
+        "mag_min": 5.0,
+        "start": "2026-11-06",
+        "end": "2026-11-13"
+      },
+      "catalog": {
+        "source": "USGS 2.5_week plus day-feed ids absent from that file",
+        "week_events": 342,
+        "day_events": 34,
+        "day_ids_added": 0,
+        "used": 342,
+        "week_file": "usgs-2.5-week.geojson",
+        "week_age_s": 0,
+        "week_fetched": true,
+        "week_error": null
+      }
+    }
+  ],
+  "volcanic": [],
+  "horizon": {
+    "weather_hours": 24,
+    "earthquake_days": 7,
+    "kernel_km": 39.11340764370184,
+    "solar_hours": 72
+  }
+}

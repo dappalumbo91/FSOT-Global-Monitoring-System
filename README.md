@@ -4,7 +4,7 @@
 
 An interactive Earth that reads public measurements, and a separate FSOT track that writes a forecast before the window and scores it against the later measurement.
 
-This repository is in testing. The globe is the measuring instrument. FSOT is not drawn on the globe yet. The score lives in [`FSOT/stamps/STATUS.md`](FSOT/stamps/STATUS.md).
+This repository is in testing. The globe is the measuring instrument. It reads the open FSOT class calls and lists them beside the agency watches. It does not recompute the pin. The score lives in [`FSOT/stamps/STATUS.md`](FSOT/stamps/STATUS.md).
 
 ## What it is
 
@@ -32,9 +32,17 @@ A card is counted once while its window is open. A later copy is a duplicate. On
 
 ## Score so far
 
-At 2026-11-04T17:13:41Z the board showed 10 hits and 0 misses. That is ten closed calls. The Lean rigor audit's confirmed held-out count is 0, and that count is a separate claim from this board.
+At 2026-11-09T22:37:41Z the board showed 46 hits and 4 misses, across 50 scored calls. By kind: weather 41 hits and 1 miss, Kp 3 hits and 2 misses, earthquakes 2 hits and 1 miss. The Lean rigor audit's confirmed held-out count is 0, and that count is a separate claim from this board.
 
-The ten calls, each written before its window:
+The four misses, each left on the board:
+
+- `FCAST-WX-20261104T0654-04`, quiet Pacific at −40°, 160°. Issued at 1010.9 hPa and 7.01 m/s. Across 257 samples the point reached 999.2 hPa and 12.35 m/s. Pressure went under 1005 hPa at 2026-11-04T14:50Z, at 1004.8 hPa and 8.46 m/s. The 1005 hPa and 12 m/s lines were not moved.
+- `FCAST-SOL-20261106T0937-01` and `FCAST-SOL-20261106T1147-01`, quiet calls issued at Kp 2.33 and Kp 2.67 while storm card `FCAST-SOL-20261105T0604-01` was still open. That storm card hit. Both quiet cards missed the same later Kp 5. A new quiet Kp card is not written while an unscored storm card is open. A storm card may still be written while a quiet card is open. The Kp rule was not moved.
+- `FCAST-EQ-20261107T1130-05`, a post-POOF quiet hold 74 km NE of Hasaki, Japan. USGS `us7000tx1f`, M5.7, at 35.5 km, killed the hold. The M5 quiet-hold line was not moved.
+
+NOAA's observed Kp reached 5.33 at 2026-11-07T18:00Z and 5.0 at 2026-11-08T00:00Z. The board recorded the storm-card hit and the two quiet misses at 2026-11-07T00:14Z, when an estimated Kp 5.0 stamped 03:00Z was already inside the window. Predicted rows are not used for that score.
+
+The first ten closes, at 2026-11-04T17:13:41Z, were hits:
 
 - `FCAST-EQ-20261103T0621-01`, Palekastro, Greece. USGS `us7000tv51`, M4.9, 16 km from the center. The cell's inputs already included M5.3.
 - `FCAST-EQ-20261103T0621-03`, Delta, B.C., Mexico. USGS `ew1793730460`, M5.0, about 1.6 km from the center. The inputs at issuance reached M3.46.
@@ -44,7 +52,7 @@ The ten calls, each written before its window:
 
 Open-Meteo stored 6.5 mm for the hour 2026-11-02T18 and later reported 6.1 mm for that same hour. The difference is 0.4 mm. FSOT issued no number for that hour.
 
-A replay of the frozen Kp rule across rows already in the file is a diagnostic computed after those hours. It is not part of the 10.
+A replay of the frozen Kp rule across rows already in the file is a diagnostic computed after those hours. It is not part of the closed-call count.
 
 ## Run the globe
 

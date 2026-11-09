@@ -1,0 +1,4 @@
+{"scored_at":"2026-11-05T06:59:12Z","file":"issuance-20261104T065449Z.json","card_id":"FCAST-WX-20261104T0654-04","kind":"weather","result":"miss","samples":257}
+{"scored_at":"2026-11-07T00:14:14Z","file":"issuance-20261106T093706Z.json","card_id":"FCAST-SOL-20261106T0937-01","kind":"solar","result":"miss","kp_ge_5":true,"samples":19}
+{"scored_at":"2026-11-07T00:14:14Z","file":"issuance-20261106T114722Z.json","card_id":"FCAST-SOL-20261106T1147-01","kind":"solar","result":"miss","kp_ge_5":true,"samples":19}
+{"scored_at":"2026-11-09T05:08:43Z","file":"issuance-20261107T113055Z.json","card_id":"FCAST-EQ-20261107T1130-05","kind":"earthquake","result":"miss","events":["us7000tx1f"]}

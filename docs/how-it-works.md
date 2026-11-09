@@ -2,7 +2,7 @@
 
 The system has two parts that share a disk and do not share a process.
 
-The globe measures. The FSOT folder predicts from those measurements and waits. A prediction counts only after a later measurement arrives.
+The globe measures. The FSOT folder predicts from those measurements and scores the call after a later measurement arrives. The globe reads that diary. It does not recompute the pin, and it does not write the FSOT files.
 
 ## The globe
 
@@ -35,7 +35,7 @@ Static layers ship in `assets/`. Quake, storm, and warning markers come from the
 1. Read the wind grid, the Kp table, and the USGS day feed from the monitor cache.
 2. For a new earthquake card, also read the public USGS `2.5_week` catalog, and add any day-feed event whose id is missing from that file. The copy is `FSOT/stamps/archive/usgs-2.5-week.geojson`.
 3. Ask the pinned functions for weather, Kp, earthquake, and volcanic cards.
-4. Write a card only when it is new: a new class, a free basin slot, or a quake center outside every open cell.
+4. Write a card only when it is new: a new class, a free basin slot, or a quake center outside every open cell. A new quiet Kp card waits while an unscored Kp storm card is still open. A storm card may still be written while a quiet card is open.
 5. Archive the pull under `FSOT/stamps/archive/`.
 6. Score cards whose windows have closed, or whose kill condition has already arrived.
 7. Append the result to `FSOT/stamps/outcomes.jsonl` and refresh `FSOT/stamps/STATUS.md`.
@@ -66,6 +66,12 @@ Cells whose inputs already held an event at or above the floor, such as Palekast
 
 On the Kp file then on disk, the rule's first storm call before Kp 6.0 on 2026-10-31T18:00Z came at 2026-10-30T21:00Z, when Kp was already 4.33. The quiet call at 2026-10-30T00:00Z missed that storm. Dst at the quiet call was +1 nT, and the later low was −37 nT after the storm call had already been made. The IMF file on disk did not cover that storm. Weather-basin storm membership was stable while the winning grid point moved. A week-long quake catalog, cut off at the 06:21Z issuance, would have labeled Nagqu released and left Palekastro, Delta, and Lower Lake loading. The issued cards were not rewritten. New quake cards after 2026-11-04T03:34Z use the week catalog.
 
+## What the globe shows
+
+`src/fsot_board.rs` reads `FSOT/side/issuance-*.json` and `FSOT/stamps/outcomes.jsonl`. An open call is one that has not been scored hit, miss, unmeasured, or duplicate, and whose `valid_to` is still ahead. The left column lists those calls. A call with a latitude and longitude can be clicked, and the camera flies there. A Kp call has no map point, so it stays a line. The data desk repeats the same list under FSOT CALLS. Agency warnings stay in WATCH. Law `S` stays out of the feed math.
+
+Screenshot mode opens the desk and writes `shots/globe.png`. The release window starts with the desk closed.
+
 ## What is still ahead
 
-The globe keeps measuring. The loop keeps the diary. Integration into `src/` waits until the closed calls are a body of evidence large enough to use. Weather needs a season of regimes that change before a threshold moves. Kp needs later storms that the candidate rule did not see. Earthquake calls need their 7-day windows to close, with continuation cells kept separate from cells that were still below the floor.
+Weather needs a season of regimes that change before a threshold moves. The one Pacific quiet miss did not move 1005 hPa or 12 m/s. Kp needs later storms that this rule did not see. The two quiet Kp misses were a second quiet card written under a storm card that was already open, so that second card is no longer issued. Earthquake calls from 3–7 November close across 10–14 November. Continuation cells stay separate from cells that were still below the floor. The pin stays where it is.

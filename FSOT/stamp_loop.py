@@ -502,6 +502,28 @@ def weather_slot(card: dict) -> tuple | None:
     return (kind, basin)
 
 
+def quiet_under_open_storm(card: dict, now: datetime) -> bool:
+    """A new quiet Kp card waits while an unscored storm card is still open."""
+    if card.get("kind") != "solar":
+        return False
+    if (card.get("predicted") or {}).get("expect_kp_ge_5") is not False:
+        return False
+    done = {
+        row.get("card_id")
+        for row in read_jsonl(OUTCOMES)
+        if row.get("result") in {"hit", "miss", "unmeasured", "duplicate"}
+    }
+    for other in counted_cards():
+        if other.get("kind") != "solar" or other.get("id") in done:
+            continue
+        if (other.get("predicted") or {}).get("expect_kp_ge_5") is not True:
+            continue
+        valid = sbs.as_utc(other.get("valid_to"))
+        if valid is not None and valid > now:
+            return True
+    return False
+
+
 def live_weather_slots(now: datetime) -> set[tuple]:
     found = set()
     for card in counted_cards():
@@ -971,6 +993,7 @@ def run_once(report: bool) -> str | None:
         if card_parts(card) not in open_parts
         and weather_slot(card) not in open_slots
         and not inside_open_quake(card, now)
+        and not quiet_under_open_storm(card, now)
     ]
     if not novel:
         action = "carry"
